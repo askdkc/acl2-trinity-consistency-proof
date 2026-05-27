@@ -1,0 +1,382 @@
+* An ACL2 Proof Based on Jesus' Own Statements About Father, Son, and Holy Spirit
+
+This ACL2 model checks that there exists a relational model in which Jesus' own statements in the Gospels, the statements that later gave rise to Trinitarian formulation, can hold simultaneously while preserving ordinary identity.
+
+This file does not assume "the Trinity" as an axiom stated in later doctrinal terminology.  Instead, it gives ACL2 only the content spoken by Jesus himself in the Gospels, treated as constraints for examining the concept later called the Trinity.
+
+
+* 日本語版
+
+[[./README-ja.org][README-ja.org]]
+
+* Consistency Verification of Relational Constraints Extracted from Jesus' Sayings in the Gospels
+
+This section does not presuppose any later doctrinal terminology.  It treats only statements attributed to Jesus in the Gospels as constraints.
+
+The object of verification is whether Jesus' statements concerning the Father, Jesus himself, and the Holy Spirit can hold simultaneously while ordinary identity is preserved.
+
+** God is one
+
+*** Mark 12:29
+
+#+begin_quote
+"The Lord our God, the Lord is one."
+#+end_quote
+
+- Extracted content :: Jesus states that the Lord our God is one.
+- ACL2 constraint ::
+
+#+begin_src lisp
+  (confesses-one-god 'jesus)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=Mark%2012%3A29-30&version=NIV][Mark 12:29-30, NIV]]
+
+** The Father is "the only true God" and is the one who sent Jesus
+
+*** John 17:3
+
+#+begin_quote
+"...you, the only true God, and Jesus Christ, whom you have sent."
+#+end_quote
+
+- Extracted content ::
+  - Jesus addresses the Father as "the only true God."
+  - Jesus speaks of himself as the one sent by the Father.
+
+- ACL2 constraints ::
+
+#+begin_src lisp
+  (only-true-god 'father)
+  (sends 'father 'jesus)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%2017%3A3&version=NIV][John 17:3, NIV]]
+
+** Jesus and the Father are distinct, yet "one"
+
+*** John 10:30
+
+#+begin_quote
+"I and the Father are one."
+#+end_quote
+
+- Extracted content :: Jesus states that he and the Father are one.
+- ACL2 constraint ::
+
+#+begin_src lisp
+  (one-with 'jesus 'father)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%2010%3A30&version=NIV][John 10:30, NIV]]
+
+*** John 17:21-22
+
+#+begin_quote
+"...that all of them may be one..." / "...that they may be one as we are one..."
+#+end_quote
+
+- Extracted content ::
+  - Jesus prays that mutually distinct disciples may also be "one."
+  - Therefore, within Jesus' own usage, "one" cannot simply be translated as numerical identity, =equal=.
+
+- ACL2 constraints ::
+
+#+begin_src lisp
+  (one-with 'disciple-a 'disciple-b)
+  (not (equal 'disciple-a 'disciple-b))
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%2017%3A21-22&version=NIV][John 17:21-22, NIV]]
+
+** The Father and Jesus give life, and Jesus is to be honored as the Father is honored
+
+*** John 5:21
+
+#+begin_quote
+"...the Son gives life to whom he is pleased to give it."
+#+end_quote
+
+- Extracted content ::
+  - The Father gives life.
+  - Jesus also gives life.
+
+- ACL2 constraints ::
+
+#+begin_src lisp
+  (gives-life 'father)
+  (gives-life 'jesus)
+#+end_src
+
+*** John 5:23
+
+#+begin_quote
+"...that all may honor the Son just as they honor the Father."
+#+end_quote
+
+- Extracted content :: Jesus states that the Son is to be honored as the Father is honored.
+- ACL2 constraint ::
+
+#+begin_src lisp
+  (honor-as 'jesus 'father)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%205%3A21-23&version=NIV][John 5:21-23, NIV]]
+
+** Jesus speaks of the glory he had with the Father before the world began
+
+*** John 17:5
+
+#+begin_quote
+"...the glory I had with you before the world began."
+#+end_quote
+
+- Extracted content :: Jesus speaks of having glory with the Father before the world began.
+- ACL2 constraint ::
+
+#+begin_src lisp
+  (has-precreation-glory-with 'jesus 'father)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%2017%3A5&version=NIV][John 17:5, NIV]]
+
+** The Holy Spirit is another Advocate sent by the Father and present in multiple disciples
+
+*** John 14:16-17
+
+#+begin_quote
+"...another advocate..." / "...he lives with you and will be in you."
+#+end_quote
+
+- Extracted content ::
+  - Jesus states that the Father will give another Advocate.
+  - This Advocate is the Spirit of truth.
+  - The same Holy Spirit is with, and in, multiple disciples.
+
+- ACL2 constraints ::
+
+#+begin_src lisp
+  (asks-father-for-helper 'jesus 'father 'holy-spirit)
+  (another-helper 'holy-spirit)
+
+  (indwells 'holy-spirit 'disciple-a)
+  (indwells 'holy-spirit 'disciple-b)
+
+  (not (equal 'disciple-a 'disciple-b))
+#+end_src
+
+The recipients are plural; the model does not assert that the Holy Spirit is plural.
+
+[[https://www.biblegateway.com/passage/?search=John%2014%3A16-17&version=NIV][John 14:16-17, NIV]]
+
+** The Father sends the Holy Spirit in Jesus' name
+
+*** John 14:26
+
+#+begin_quote
+"...the Holy Spirit, whom the Father will send in my name..."
+#+end_quote
+
+- Extracted content ::
+  - The Father sends the Holy Spirit in Jesus' name.
+  - The Holy Spirit teaches multiple disciples.
+
+- ACL2 constraints ::
+
+#+begin_src lisp
+  (sends-in-name-of 'father 'holy-spirit 'jesus)
+
+  (teaches 'holy-spirit 'disciple-a)
+  (teaches 'holy-spirit 'disciple-b)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%2014%3A26&version=NIV][John 14:26, NIV]]
+
+** Jesus sends the Holy Spirit from the Father
+
+*** John 15:26
+
+#+begin_quote
+"...whom I will send to you from the Father..." / "...he will testify about me."
+#+end_quote
+
+- Extracted content ::
+  - Jesus states that he will send the Holy Spirit from the Father.
+  - The Holy Spirit proceeds from the Father.
+  - The Holy Spirit testifies about Jesus.
+
+- ACL2 constraints ::
+
+#+begin_src lisp
+  (sends-from 'jesus 'holy-spirit 'father)
+  (testifies-about 'holy-spirit 'jesus)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%2015%3A26&version=NIV][John 15:26, NIV]]
+
+** The Holy Spirit guides the disciples and glorifies Jesus
+
+*** John 16:13-15
+
+#+begin_quote
+"...he will guide you into all the truth." / "He will glorify me..." / "...all that belongs to the Father is mine."
+#+end_quote
+
+- Extracted content ::
+  - The Holy Spirit guides multiple disciples into truth.
+  - The Holy Spirit glorifies Jesus.
+  - Jesus states that all that belongs to the Father is his.
+
+- ACL2 constraints ::
+
+#+begin_src lisp
+  (guides-into-truth 'holy-spirit 'disciple-a)
+  (guides-into-truth 'holy-spirit 'disciple-b)
+
+  (glorifies 'holy-spirit 'jesus)
+  (has-all-of 'jesus 'father)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=John%2016%3A13-15&version=NIV][John 16:13-15, NIV]]
+
+** The Father, the Son, and the Holy Spirit are placed under one "name"
+
+*** Matthew 28:19
+
+#+begin_quote
+"...in the name of the Father and of the Son and of the Holy Spirit..."
+#+end_quote
+
+- Extracted content :: Jesus places the Father, the Son, and the Holy Spirit under one singular "name."
+- ACL2 constraint ::
+
+#+begin_src lisp
+  (baptize-in-one-name 'father 'jesus 'holy-spirit)
+#+end_src
+
+[[https://www.biblegateway.com/passage/?search=Matthew%2028%3A19&version=NIV][Matthew 28:19, NIV]]
+
+
+* What ACL2 Verified
+
+The ACL2 witness model mechanically verified that the following relational constraints can hold simultaneously while ordinary identity is preserved.
+
+#+begin_src text
+  The Father != Jesus
+  The Father != the Holy Spirit
+  Jesus != the Holy Spirit
+  Disciple A != Disciple B
+
+  Jesus states that God is one.
+  Jesus addresses the Father as "the only true God."
+  The Father sends Jesus.
+
+  Jesus is "one" with the Father.
+  Distinct disciples may also be "one."
+
+  The Father gives life.
+  Jesus gives life.
+  Jesus is to be honored as the Father is honored.
+  Jesus had glory with the Father before the world began.
+
+  The Father sends the Holy Spirit in Jesus' name.
+  Jesus sends the Holy Spirit from the Father.
+
+  The same Holy Spirit indwells multiple disciples.
+  The Holy Spirit teaches and guides multiple disciples.
+  The Holy Spirit testifies about Jesus and glorifies Jesus.
+
+  All that belongs to the Father belongs to Jesus.
+  The Father, Jesus, and the Holy Spirit are placed under one "name."
+#+end_src
+
+** Central Conclusion
+
+#+begin_quote
+Without introducing any later doctrinal term as an axiom, the sayings attributed to Jesus in the Gospels can be encoded as ACL2 constraints in such a way that the following hold simultaneously under ordinary identity: Jesus addresses the Father as "the only true God"; the Father and Jesus are distinct; Jesus is "one" with the Father; Jesus gives life and is to be honored as the Father is honored; and the Holy Spirit stands in relation to both the Father and Jesus while acting in multiple disciples.
+#+end_quote
+
+Therefore, with respect to these sayings of Jesus, the following claim does not hold:
+
+#+begin_quote
+Once the Father, Jesus, and the Holy Spirit are spoken of together, an immediate contradiction necessarily follows under ordinary identity in first-order logic.
+#+end_quote
+
+A contradiction arises only if a relation found in the text, such as "one," is translated without justification into numerical identity, =equal=.
+
+
+* What This Proof Does Not Establish
+
+This ACL2 model does not prove any of the following:
+
+#+begin_src text
+  Jesus is "the only true God."
+  The Holy Spirit is "the only true God."
+  Any later doctrinal term is itself correct.
+  The Gospel records are historically true.
+  The selected interpretation is the only possible interpretation
+  of each Greek expression.
+#+end_src
+
+What has been proved is limited to the following claim:
+
+#+begin_quote
+The relational constraints extracted from the sayings attributed to Jesus in the Gospels admit a consistent witness model in which the Father, Jesus, and the Holy Spirit are not identified with one another, and in which the same Holy Spirit may act in multiple disciples.
+#+end_quote
+
+In other words, there exists a relational model in which Jesus' own statements in the Gospels, the statements that later gave rise to Trinitarian formulation, can hold simultaneously while preserving ordinary identity.
+
+
+* Usage
+
+** Prepare ACL2
+
+Download and build the ACL2 source.  This example assumes =sbcl= as the Lisp implementation.
+
+#+begin_src zsh
+  wget https://github.com/acl2/acl2/archive/refs/tags/8.7.tar.gz
+  tar zxvf 8.7.tar.gz
+  cd acl2-8.7
+  make LISP=sbcl
+#+end_src
+
+The =saved_acl2= file produced by the build is the executable.
+
+** Load and Evaluate the Proof File
+
+Ask =ACL2= to evaluate =god-son-holyspirits-from-jesus-quotes.lisp= in this repository.
+Replace =$PATH= with the path containing the =saved_acl2= executable you built.
+
+#+begin_src zsh
+  ${PATH}/saved_acl2 << 'EOL'
+    (ld "god-son-holyspirits-from-jesus-quotes.lisp")
+    :q
+  EOL
+#+end_src
+
+
+* Output
+
+The ACL2 run should admit the definitions and prove the listed theorems.  Successful proof steps are shown by =Q.E.D.= entries, including the final coexistence theorem:
+
+#+begin_src common-lisp
+  Q.E.D.
+
+  Summary
+  Form:  ( DEFTHM FATHER-ONLY-TRUE-GOD-LANGUAGE-COEXISTS-WITH-OTHER-SAYINGS ...)
+  Rules: ...
+  Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+  FATHER-ONLY-TRUE-GOD-LANGUAGE-COEXISTS-WITH-OTHER-SAYINGS
+#+end_src
+
+* Scripture Copyright Notice
+
+Scripture quotations marked NIV are taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc. Used by permission. All rights reserved worldwide.
+
+* License
+
+The ACL2 proof code and original explanatory text in this repository are licensed under the Apache License, Version 2.0. See [[./LICENSE][LICENSE]].
+
+Copyright 2026 askdkc
+
+Scripture quotations are not relicensed by this project and remain subject to the terms of their respective Bible translations.
