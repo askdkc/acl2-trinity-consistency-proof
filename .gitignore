@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Editor and local workspace files
+*.swp
+*.swo
+*~
+
+# ACL2 and Lisp build/output artifacts
+*.fasl
+*.lx64fsl
+*.cert
+*.port
+*.out
+*.log
+saved_acl2
+
+# Common temporary files
+tmp/
+temp/
